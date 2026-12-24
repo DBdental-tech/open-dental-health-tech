@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+
+  --color-canvas: #f3f6f6;
+  --color-surface: #ffffff;
+  --color-line: #dce4e4;
+  --color-ink: #11292c;
+  --color-muted: #536a6d;
+
+  --color-pine: #0d2f33;
+  --color-brand: #0b7a6f;
+  --color-brand-dark: #08625a;
+  --color-brand-soft: #e2f1ef;
+
+  --color-warn: #8a4a10;
+  --color-warn-soft: #fdf0e2;
+  --color-danger: #a92a2a;
+  --color-danger-soft: #fcebea;
+
+  /* Chart series. Checked for colour-blind separation on white. */
+  --color-series-1: #0f8f82;
+  --color-series-2: #c96a2b;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(13 47 51 / 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
